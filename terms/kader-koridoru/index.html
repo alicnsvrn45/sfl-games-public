@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Use | SFL Game Studios</title>
+<style>
+:root {
+  color-scheme: dark;
+  --gold: #e5c47b;
+  --text: #e4e7ee;
+  --muted: #a2a9b8;
+  --border: #303746;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #10141d;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.75;
+}
+.container {
+  max-width: 920px;
+  margin: auto;
+  padding: 28px 18px;
+}
+header, article, footer {
+  background: #171d28;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 18px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.brand {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.subtitle, .date {
+  color: var(--muted);
+  font-size: 14px;
+}
+select {
+  background: #10141d;
+  color: var(--text);
+  border: 1px solid #4d5668;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+}
+h1, h2 { color: var(--gold); }
+h1 { font-size: 30px; margin-bottom: 8px; }
+h2 { font-size: 19px; margin-bottom: 8px; }
+p { margin: 8px 0; }
+section {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+section:last-child { border: 0; }
+a { color: #94c6ff; overflow-wrap: anywhere; }
+footer { text-align: center; font-size: 14px; }
+@media(max-width:600px) {
+  header, article, footer { padding: 20px; }
+  h1 { font-size: 26px; }
+  .top { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="top">
+    <div>
+      <div class="brand">SFL Game Studios</div>
+      <div class="subtitle" id="game"></div>
+    </div>
+    <select id="language" aria-label="Language">
+      <option value="tr">Türkçe</option>
+      <option value="en">English</option>
+      <option value="de">Deutsch</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="it">Italiano</option>
+      <option value="pt">Português (Brasil)</option>
+    </select>
+  </div>
+</header>
+
+<article>
+  <h1 id="title"></h1>
+  <div class="date" id="date"></div>
+  <div id="content"></div>
+</article>
+
+<footer>
+  <a id="privacy"
+     href="../../privacy/kader-koridoru/">
+  </a>
+  <p>© 2026 SFL Game Studios</p>
+  <a href="mailto:alicnsvrn@gmail.com">
+    alicnsvrn@gmail.com
+  </a>
+</footer>
+
+</div>
+
+<script>
+const translations = {
+tr: {
+  game: "Kader Koridoru — Android",
+  title: "Kullanım Koşulları",
+  date: "Son güncelleme: 6 Aralık 2026",
+  privacy: "Gizlilik Politikası",
+  sections: [
+    ["1. Genel Bilgiler",
+     "Bu koşullar, SFL Game Studios tarafından sunulan Kader Koridoru mobil oyununun kullanımına ilişkindir."],
+    ["2. Kullanım Hakkı",
+     "Oyun, kişisel ve ticari olmayan kullanım için sunulur. Oyunu izinsiz dağıtamaz, satamaz veya telif haklarını ihlal edecek biçimde kullanamazsınız."],
+    ["3. Oyun Kayıtları",
+     "Mevcut sürümde oyun ilerlemesi cihazınızda saklanır. Uygulamanın kaldırılması, verilerin temizlenmesi veya cihaz kaybı ilerlemenin kaybolmasına neden olabilir."],
+    ["4. Reklamlar",
+     "Oyun ödüllü reklamlar ve geçiş reklamları içerebilir. Reklamların kullanılabilirliği internet bağlantısına ve reklam hizmetine bağlıdır. Ödüller, reklamın başarıyla tamamlanması doğrulandığında verilir."],
+    ["5. Satın Alımlar",
+     "Uygulama içi satın alımlar sunulması halinde işlemler ilgili mağaza üzerinden gerçekleştirilir. İade talepleri geçerli mevzuat ve mağaza kuralları kapsamında değerlendirilir."],
+    ["6. Sanal İçerikler",
+     "Altın, eşyalar, yetenekler ve diğer oyun içi içerikler yalnızca oyun içerisinde kullanılabilir. Gerçek para karşılığına çevrilemez."],
+    ["7. Yasaklanan Davranışlar",
+     "Hile, yetkisiz erişim, güvenlik mekanizmalarının aşılması ve ticari amaçlı izinsiz dağıtım yasaktır. Kanundan doğan haklarınız saklıdır."],
+    ["8. Güncellemeler",
+     "Oyun zaman içerisinde hata düzeltmeleri, güvenlik güncellemeleri ve içerik değişiklikleri alabilir. Önemli koşul değişiklikleri uygun şekilde bildirilir."],
+    ["9. Tüketici Hakları",
+     "Bu koşullar, yürürlükteki mevzuat kapsamında sahip olduğunuz zorunlu tüketici haklarını sınırlamaz veya ortadan kaldırmaz."],
+    ["10. Gizlilik ve İletişim",
+     "Kişisel verilerle ilgili bilgiler Gizlilik Politikası sayfasında açıklanır. Sorularınız için alicnsvrn@gmail.com adresinden bize ulaşabilirsiniz."]
+  ]
+},
+
+en: {
+  game: "Kader Koridoru — Android",
+  title: "Terms of Use",
+  date: "Last updated: December 6, 2026",
+  privacy: "Privacy Policy",
+  sections: [
+    ["1. General Information",
+     "These terms govern the use of Kader Koridoru, a mobile game provided by SFL Game Studios."],
+    ["2. License",
+     "The game is provided for personal, non-commercial use. Unauthorized distribution, sale or copyright infringement is prohibited."],
+    ["3. Game Progress",
+     "Game progress is stored on your device in the current version. Uninstalling the app, clearing its data or losing your device may result in lost progress."],
+    ["4. Advertising",
+     "The game may contain rewarded and interstitial advertisements. Availability depends on connectivity and advertising services. Rewards are granted after successful completion is verified."],
+    ["5. Purchases",
+     "If in-app purchases are offered, transactions are processed through the relevant store. Refund requests are subject to applicable law and store policies."],
+    ["6. Virtual Content",
+     "Gold, items, abilities and other virtual content are for use within the game and cannot be exchanged for real money."],
+    ["7. Prohibited Conduct",
+     "Cheating, unauthorized access, bypassing security mechanisms and unauthorized commercial distribution are prohibited. Your statutory rights remain unaffected."],
+    ["8. Updates",
+     "The game may receive bug fixes, security updates and content changes. Material changes to these terms will be communicated appropriately."],
+    ["9. Consumer Rights",
+     "Nothing in these terms limits or excludes mandatory consumer rights under applicable law."],
+    ["10. Privacy and Contact",
+     "Information about personal data is available in our Privacy Policy. Contact us at alicnsvrn@gmail.com."]
+  ]
+},
+
+de: {
+  game: "Kader Koridoru — Android",
+  title: "Nutzungsbedingungen",
+  date: "Letzte Aktualisierung: 6. Dezember 2026",
+  privacy: "Datenschutzerklärung",
+  sections: [
+    ["1. Allgemeine Informationen",
+     "Diese Bedingungen regeln die Nutzung des mobilen Spiels Kader Koridoru von SFL Game Studios."],
+    ["2. Nutzungsrecht",
+     "Das Spiel ist für den persönlichen, nicht kommerziellen Gebrauch bestimmt. Unbefugter Vertrieb, Verkauf und Urheberrechtsverletzungen sind untersagt."],
+    ["3. Spielfortschritt",
+     "Der Spielfortschritt wird in der aktuellen Version lokal gespeichert. Eine Deinstallation, Datenlöschung oder der Verlust des Geräts kann zum Verlust des Fortschritts führen."],
+    ["4. Werbung",
+     "Das Spiel kann belohnte Werbung und Interstitial-Anzeigen enthalten. Die Verfügbarkeit hängt von der Internetverbindung und den Werbediensten ab. Belohnungen werden nach bestätigtem Abschluss gewährt."],
+    ["5. Käufe",
+     "Falls In-App-Käufe angeboten werden, erfolgen diese über den jeweiligen Store. Erstattungen richten sich nach geltendem Recht und den Store-Regeln."],
+    ["6. Virtuelle Inhalte",
+     "Gold, Gegenstände, Fähigkeiten und weitere virtuelle Inhalte sind nur im Spiel nutzbar und nicht gegen echtes Geld eintauschbar."],
+    ["7. Unzulässiges Verhalten",
+     "Betrug, unbefugter Zugriff, Umgehung von Sicherheitsmechanismen und unbefugter kommerzieller Vertrieb sind untersagt. Gesetzliche Rechte bleiben unberührt."],
+    ["8. Aktualisierungen",
+     "Das Spiel kann Fehlerkorrekturen, Sicherheitsupdates und Inhaltsänderungen erhalten. Wesentliche Änderungen dieser Bedingungen werden angemessen mitgeteilt."],
+    ["9. Verbraucherrechte",
+     "Zwingende gesetzliche Verbraucherrechte werden durch diese Bedingungen nicht eingeschränkt."],
+    ["10. Datenschutz und Kontakt",
+     "Informationen finden Sie in unserer Datenschutzerklärung. Kontakt: alicnsvrn@gmail.com."]
+  ]
+},
+
+fr: {
+  game: "Kader Koridoru — Android",
+  title: "Conditions d’utilisation",
+  date: "Dernière mise à jour : 6 décembre 2026",
+  privacy: "Politique de confidentialité",
+  sections: [
+    ["1. Informations générales",
+     "Ces conditions régissent l’utilisation du jeu mobile Kader Koridoru proposé par SFL Game Studios."],
+    ["2. Licence",
+     "Le jeu est destiné à un usage personnel et non commercial. La distribution, la vente non autorisée et les violations des droits d’auteur sont interdites."],
+    ["3. Progression",
+     "Dans la version actuelle, la progression est enregistrée sur votre appareil. La désinstallation, la suppression des données ou la perte de l’appareil peut entraîner la perte de votre progression."],
+    ["4. Publicité",
+     "Le jeu peut contenir des publicités avec récompense et des publicités interstitielles. Leur disponibilité dépend de la connexion et des services publicitaires. Les récompenses sont accordées après confirmation."],
+    ["5. Achats",
+     "Si des achats intégrés sont proposés, ils sont traités par la boutique concernée. Les remboursements sont soumis à la législation applicable et aux règles de la boutique."],
+    ["6. Contenus virtuels",
+     "L’or, les objets, les compétences et les autres contenus virtuels sont utilisables uniquement dans le jeu et ne peuvent pas être échangés contre de l’argent réel."],
+    ["7. Comportements interdits",
+     "La triche, les accès non autorisés, le contournement des mécanismes de sécurité et la distribution commerciale non autorisée sont interdits. Vos droits légaux restent applicables."],
+    ["8. Mises à jour",
+     "Le jeu peut recevoir des corrections, des mises à jour de sécurité et des modifications de contenu. Les changements importants des conditions seront communiqués de manière appropriée."],
+    ["9. Droits des consommateurs",
+     "Ces conditions ne limitent pas les droits impératifs des consommateurs prévus par la loi."],
+    ["10. Confidentialité et contact",
+     "Consultez notre politique de confidentialité. Contact : alicnsvrn@gmail.com."]
+  ]
+},
+
+es: {
+  game: "Kader Koridoru — Android",
+  title: "Condiciones de uso",
+  date: "Última actualización: 6 de diciembre de 2026",
+  privacy: "Política de privacidad",
+  sections: [
+    ["1. Información general",
+     "Estas condiciones regulan el uso de Kader Koridoru, un juego móvil de SFL Game Studios."],
+    ["2. Licencia",
+     "El juego se ofrece para uso personal y no comercial. Se prohíben la distribución, la venta no autorizada y las infracciones de derechos de autor."],
+    ["3. Progreso",
+     "En la versión actual, el progreso se guarda en el dispositivo. Desinstalar la aplicación, borrar los datos o perder el dispositivo puede causar la pérdida del progreso."],
+    ["4. Publicidad",
+     "El juego puede incluir anuncios con recompensa e intersticiales. Su disponibilidad depende de la conexión y los servicios publicitarios. Las recompensas se conceden tras confirmar su finalización."],
+    ["5. Compras",
+     "Si se ofrecen compras dentro de la aplicación, se procesarán mediante la tienda correspondiente. Los reembolsos se rigen por la legislación aplicable y las políticas de la tienda."],
+    ["6. Contenido virtual",
+     "El oro, los objetos, las habilidades y otros contenidos virtuales solo pueden utilizarse en el juego y no pueden canjearse por dinero real."],
+    ["7. Conductas prohibidas",
+     "Se prohíben las trampas, el acceso no autorizado, la evasión de mecanismos de seguridad y la distribución comercial no autorizada. Se mantienen sus derechos legales."],
+    ["8. Actualizaciones",
+     "El juego puede recibir correcciones, actualizaciones de seguridad y cambios de contenido. Los cambios importantes en estas condiciones se comunicarán adecuadamente."],
+    ["9. Derechos del consumidor",
+     "Estas condiciones no limitan los derechos obligatorios del consumidor establecidos por la ley."],
+    ["10. Privacidad y contacto",
+     "Consulte nuestra política de privacidad. Contacto: alicnsvrn@gmail.com."]
+  ]
+},
+
+it: {
+  game: "Kader Koridoru — Android",
+  title: "Condizioni d’uso",
+  date: "Ultimo aggiornamento: 6 dicembre 2026",
+  privacy: "Informativa sulla privacy",
+  sections: [
+    ["1. Informazioni generali",
+     "Queste condizioni disciplinano l’uso del gioco mobile Kader Koridoru, fornito da SFL Game Studios."],
+    ["2. Licenza",
+     "Il gioco è destinato all’uso personale e non commerciale. Sono vietate la distribuzione, la vendita non autorizzata e le violazioni del diritto d’autore."],
+    ["3. Progressi di gioco",
+     "Nella versione attuale, i progressi sono salvati sul dispositivo. La disinstallazione, la cancellazione dei dati o la perdita del dispositivo possono causare la perdita dei progressi."],
+    ["4. Pubblicità",
+     "Il gioco può includere annunci con premio e annunci interstitial. La disponibilità dipende dalla connessione e dai servizi pubblicitari. I premi vengono concessi dopo la conferma del completamento."],
+    ["5. Acquisti",
+     "Gli eventuali acquisti in-app vengono gestiti tramite lo store interessato. I rimborsi sono soggetti alla legge applicabile e alle regole dello store."],
+    ["6. Contenuti virtuali",
+     "Oro, oggetti, abilità e altri contenuti virtuali sono utilizzabili solo nel gioco e non possono essere convertiti in denaro reale."],
+    ["7. Condotte vietate",
+     "Sono vietati i trucchi, gli accessi non autorizzati, l’elusione dei sistemi di sicurezza e la distribuzione commerciale non autorizzata. Restano salvi i diritti previsti dalla legge."],
+    ["8. Aggiornamenti",
+     "Il gioco può ricevere correzioni, aggiornamenti di sicurezza e modifiche ai contenuti. Le modifiche sostanziali delle condizioni saranno comunicate adeguatamente."],
+    ["9. Diritti dei consumatori",
+     "Queste condizioni non limitano i diritti inderogabili dei consumatori previsti dalla legge."],
+    ["10. Privacy e contatti",
+     "Consulta la nostra informativa sulla privacy. Contatto: alicnsvrn@gmail.com."]
+  ]
+},
+
+pt: {
+  game: "Kader Koridoru — Android",
+  title: "Termos de uso",
+  date: "Última atualização: 6 de dezembro de 2026",
+  privacy: "Política de privacidade",
+  sections: [
+    ["1. Informações gerais",
+     "Estes termos regem o uso de Kader Koridoru, um jogo para dispositivos móveis oferecido pela SFL Game Studios."],
+    ["2. Licença",
+     "O jogo é oferecido para uso pessoal e não comercial. São proibidas a distribuição, a venda não autorizada e a violação de direitos autorais."],
+    ["3. Progresso do jogo",
+     "Na versão atual, o progresso é salvo no dispositivo. Desinstalar o aplicativo, limpar os dados ou perder o dispositivo pode resultar na perda do progresso."],
+    ["4. Publicidade",
+     "O jogo pode incluir anúncios premiados e intersticiais. A disponibilidade depende da conexão e dos serviços de publicidade. As recompensas são concedidas após a confirmação da conclusão."],
+    ["5. Compras",
+     "Caso sejam oferecidas compras no aplicativo, elas serão processadas pela loja correspondente. Os reembolsos seguem a legislação aplicável e as políticas da loja."],
+    ["6. Conteúdo virtual",
+     "Ouro, itens, habilidades e outros conteúdos virtuais são destinados ao uso dentro do jogo e não podem ser trocados por dinheiro real."],
+    ["7. Condutas proibidas",
+     "São proibidos trapaças, acessos não autorizados, burla de mecanismos de segurança e distribuição comercial não autorizada. Seus direitos legais permanecem preservados."],
+    ["8. Atualizações",
+     "O jogo pode receber correções, atualizações de segurança e alterações de conteúdo. Mudanças importantes nestes termos serão comunicadas adequadamente."],
+    ["9. Direitos do consumidor",
+     "Estes termos não limitam os direitos obrigatórios do consumidor previstos na legislação aplicável."],
+    ["10. Privacidade e contato",
+     "Consulte nossa política de privacidade. Contato: alicnsvrn@gmail.com."]
+  ]
+}
+};
+
+const language = document.getElementById("language");
+
+function render(lang) {
+  const data = translations[lang] || translations.en;
+
+  document.documentElement.lang =
+    lang === "pt" ? "pt-BR" : lang;
+
+  document.title = data.title + " | SFL Game Studios";
+
+  document.getElementById("game").textContent = data.game;
+  document.getElementById("title").textContent = data.title;
+  document.getElementById("date").textContent = data.date;
+  document.getElementById("privacy").textContent = data.privacy;
+
+  const content = document.getElementById("content");
+  content.replaceChildren();
+
+  data.sections.forEach(([heading, body]) => {
+    const section = document.createElement("section");
+    const h2 = document.createElement("h2");
+    const p = document.createElement("p");
+
+    h2.textContent = heading;
+    p.textContent = body;
+
+    section.append(h2, p);
+    content.append(section);
+  });
+
+  language.value = lang;
+
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(null, "", url);
+}
+
+const requestedLanguage =
+  new URLSearchParams(location.search).get("lang");
+
+const browserLanguage =
+  (navigator.language || "en").split("-")[0];
+
+const initialLanguage =
+  translations[requestedLanguage] ? requestedLanguage :
+  translations[browserLanguage] ? browserLanguage : "en";
+
+language.addEventListener("change", () => {
+  render(language.value);
+});
+
+render(initialLanguage);
+</script>
+</body>
+</html>
